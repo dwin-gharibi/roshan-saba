@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'news_api'
+    'news_api',
+    'django_filters'
 ]
 
 MIDDLEWARE = [
