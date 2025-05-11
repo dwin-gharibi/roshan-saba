@@ -9,9 +9,9 @@ class NewsFilter(django_filters.FilterSet):
         method='filter_tags'
     )
     
-    contains = django_filters.CharFilter(method='filter_contains', field_name='contains__word')
+    contains = django_filters.CharFilter(method='filter_contains', label="Filter by words in title/content (comma-separated)")
     
-    not_contains = django_filters.CharFilter(method='filter_not_contains', field_name='not_contains__word')
+    not_contains = django_filters.CharFilter(method='filter_not_contains', label="Exclude items containing these words (comma-separated)")
 
     class Meta:
         model = News
