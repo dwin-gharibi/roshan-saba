@@ -1,19 +1,19 @@
 from rest_framework import serializers
-from .models import News, Tag, Source
+from .models import News, Tags, Sources
 
-class TagSerializer(serializers.ModelSerializer):
+class TagsSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Tag
+        model = Tags
         fields = ['name']
 
-class SourceSerializer(serializers.ModelSerializer):
+class SourcesSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Source
+        model = Sources
         fields = ['name', 'website']
 
 class NewsSerializer(serializers.ModelSerializer):
-    tags = TagSerializer(many=True)
-    source = SourceSerializer()
+    tags = TagsSerializer(many=True)
+    source = SourcesSerializer()
 
     class Meta:
         model = News
@@ -23,7 +23,7 @@ class NewsSerializer(serializers.ModelSerializer):
         tags_data = validated_data.pop('tags')
         source_data = validated_data.pop('source')
         
-        source, _ = Source.objects.get_or_create(
+        source, _ = Sources.objects.get_or_create(
             name=source_data['name'],
             defaults={'website': source_data.get('website', '')}
         )
@@ -35,7 +35,7 @@ class NewsSerializer(serializers.ModelSerializer):
         )
         
         for tag_data in tags_data:
-            tag, _ = Tag.objects.get_or_create(
+            tag, _ = Tags.objects.get_or_create(
                 name=tag_data['name']
             )
             news.tags.add(tag)
@@ -50,7 +50,7 @@ class NewsSerializer(serializers.ModelSerializer):
         instance.content = validated_data.get('content', instance.content)
         
         if source_data:
-            source = Source.objects.get_or_create(
+            source = Sources.objects.get_or_create(
                 name=source_data['name'],
                 defaults={'website': source_data.get('website', '')}
             )
@@ -59,7 +59,7 @@ class NewsSerializer(serializers.ModelSerializer):
         if tags_data is not None:
             instance.tags.clear()
             for tag_data in tags_data:
-                tag = Tag.objects.get_or_create(
+                tag = Tags.objects.get_or_create(
                     name=tag_data['name']
                 )
                 instance.tags.add(tag)

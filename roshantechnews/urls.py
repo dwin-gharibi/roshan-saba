@@ -17,10 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from news_api.views import NewsViewSet
+from news_api.views import NewsViewSet, TagsViewSet, SourcesViewSet
 
 router = DefaultRouter()
 router.register('news', NewsViewSet, basename='news')
+router.register('tags', TagsViewSet, basename='tags')
+router.register('sources', SourcesViewSet, basename='sources')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
