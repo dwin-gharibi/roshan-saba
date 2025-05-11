@@ -10,3 +10,11 @@ class SourceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Source
         fields = ['name', 'website']
+
+class NewsSerializer(serializers.ModelSerializer):
+    tags = TagSerializer(many=True)
+    source = SourceSerializer()
+
+    class Meta:
+        model = News
+        fields = ['id', 'title', 'content', 'tags', 'source', 'created_at', 'updated_at']
