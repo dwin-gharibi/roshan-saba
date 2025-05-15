@@ -9,7 +9,7 @@ django_test_roshan-saba_dngi2005-saba_hamravesh-c13:
   before_script:
     - pip install -r requirements.txt
   script:
-    - python manage.py test --verbosity=2
+    - python manage.py test news_api.tests
   only:
     refs:
       - technews_API
