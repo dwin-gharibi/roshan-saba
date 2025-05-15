@@ -1,22 +1,37 @@
+stages:
+  - test
+  - build
+  - deploy
+
+django_test_roshan-saba_dngi2005-saba_hamravesh-c13:
+  image: python:3.11
+  stage: test
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - python manage.py test --verbosity=2
+  only:
+    refs:
+      - technews_API
+  interruptible: true
+
 darkube_build_roshan-saba_dngi2005-saba_hamravesh-c13:
   image: hamravesh.hamdocker.ir/public/darkube-cli:v1.1
+  stage: build
   interruptible: true
   only:
     refs:
-    - technews_API
+      - technews_API
   script:
-  - IMAGE_ADDRESS="registry.hamdocker.ir/dngi2005/roshan-saba"
-  - 'darkube build --push -t $IMAGE_ADDRESS:$CI_COMMIT_SHORT_SHA -t $IMAGE_ADDRESS:$CI_COMMIT_REF_SLUG
-    --workdir . --file ./Dockerfile --build-context . '
-  stage: build
+    - IMAGE_ADDRESS="registry.hamdocker.ir/dngi2005/roshan-saba"
+    - darkube build --push -t $IMAGE_ADDRESS:$CI_COMMIT_SHORT_SHA -t $IMAGE_ADDRESS:$CI_COMMIT_REF_SLUG --workdir . --file ./Dockerfile --build-context .
+  
 darkube_deploy_roshan-saba_dngi2005-saba_hamravesh-c13:
   image: hamravesh.hamdocker.ir/public/darkube-cli:v1.1
+  stage: deploy
   interruptible: true
   only:
     refs:
-    - technews_API
+      - technews_API
   script:
-  - darkube deploy --token ${DEPLOY_TOKEN_ROSHAN_SABA_DNGI2005_SABA_HAMRAVESH_C13}
-    --app-id ${APP_ID_ROSHAN_SABA_DNGI2005_SABA_HAMRAVESH_C13} --image-tag ${CI_COMMIT_SHORT_SHA}
-    --job-id ${CI_JOB_ID}
-  stage: deploy
+    - darkube deploy --token ${DEPLOY_TOKEN_ROSHAN_SABA_DNGI2005_SABA_HAMRAVESH_C13} --app-id ${APP_ID_ROSHAN_SABA_DNGI2005_SABA_HAMRAVESH_C13} --image-tag ${CI_COMMIT_SHORT_SHA} --job-id ${CI_JOB_ID}
