@@ -7,6 +7,7 @@ django_test_roshan-saba_dngi2005-saba_hamravesh-c13:
   image: python:3.11
   stage: test
   before_script:
+    - pip install --upgrade pip
     - pip install -r requirements.txt
   script:
     - python manage.py test news_api.tests
