@@ -1,0 +1,15 @@
+django>=4.2,<5.0
+djangorestframework>=3.15.0
+django-filter>=24.2
+gunicorn
+mysqlclient>=2.1.1
+celery>=5.3
+kombu>=5.3
+django-celery-beat>=2.5
+redis>=5.0
+scrapy>=2.11
+selenium>=4.18
+pyreBloom-live>=1.1.3
+Faker>=24.0.0
+python-dotenv>=1.0.1
+sentry-sdk>=1.45.0
