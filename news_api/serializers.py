@@ -1,10 +1,8 @@
 from rest_framework import serializers
 from .models import News, Tags, Sources
 
-class TagsSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Tags
-        fields = ['name']
+class TagsSerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=50)
 
 class SourcesSerializer(serializers.ModelSerializer):
     class Meta:
@@ -50,7 +48,7 @@ class NewsSerializer(serializers.ModelSerializer):
         instance.content = validated_data.get('content', instance.content)
         
         if source_data:
-            source = Sources.objects.get_or_create(
+            source, _ = Sources.objects.get_or_create(
                 name=source_data['name'],
                 defaults={'website': source_data.get('website', '')}
             )
@@ -59,7 +57,7 @@ class NewsSerializer(serializers.ModelSerializer):
         if tags_data is not None:
             instance.tags.clear()
             for tag_data in tags_data:
-                tag = Tags.objects.get_or_create(
+                tag, _ = Tags.objects.get_or_create(
                     name=tag_data['name']
                 )
                 instance.tags.add(tag)

@@ -31,3 +31,22 @@ class ModelsTestCase(TestCase):
         tag2 = Tags.objects.create(name="tech")
         self.news.tags.add(tag2)
         self.assertEqual(self.news.tags.count(), 2)
+        
+    def test_tag_str_method(self):
+        self.assertEqual(str(self.tag1), "unique-tag")
+
+    def test_source_str_method(self):
+        self.assertEqual(str(self.source), self.source.name)
+
+    def test_news_str_method(self):
+        self.assertEqual(str(self.news), self.news.title)
+
+    def test_news_update_title_and_content(self):
+        new_title = fake.sentence()
+        new_content = fake.text()
+        self.news.title = new_title
+        self.news.content = new_content
+        self.news.save()
+        updated_news = News.objects.get(id=self.news.id)
+        self.assertEqual(updated_news.title, new_title)
+        self.assertEqual(updated_news.content, new_content)
