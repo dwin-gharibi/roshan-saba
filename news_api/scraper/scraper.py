@@ -16,6 +16,21 @@ def scrape_zoomit_archive():
     wait = WebDriverWait(driver, 15)
     driver.get(url)
 
+    wait.until(EC.presence_of_all_elements_located((By.CSS_SELECTOR, "div.scroll-m-16 > a")))
+    article_links = driver.find_elements(By.CSS_SELECTOR, "div.scroll-m-16 > a")
+
+    for article in article_links[:50]:
+        try:
+            link = article.get_attribute("href")
+            title = article.text.strip()
+            if not link or not title:
+                continue
+
+            driver.execute_script("window.open(arguments[0]);", link)
+            driver.switch_to.window(driver.window_handles[-1])
+        except:
+            pass
+
 
 if __name__ == "__main__":
     scrape_zoomit_archive()
