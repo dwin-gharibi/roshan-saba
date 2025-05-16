@@ -4,6 +4,7 @@ from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 import re
+import json
 
 def get_driver():
     options = Options()
@@ -87,6 +88,14 @@ def scrape_zoomit_archive():
                 driver.switch_to.window(driver.window_handles[0])
             continue
     
+
+    try:
+        with open("zoomit_articles.json", "w", encoding="utf-8") as f:
+            json.dump(articles_list, f, ensure_ascii=False, indent=4)
+        print("JSON saved successfully.")
+    except Exception as e:
+        print(f"Failed to write JSON: {e}")
+
     return articles_list
 
 if __name__ == "__main__":
