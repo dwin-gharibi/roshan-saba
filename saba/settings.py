@@ -29,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-hes)92^_6lo$u@l-pwf$!f)t0%!or%o_+hyvk=-78&w5)%8147'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['roshan-saba.darkube.app', 'localhost', '127.0.0.1']
 
