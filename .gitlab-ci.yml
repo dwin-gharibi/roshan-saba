@@ -18,6 +18,8 @@ django_test_roshan-saba_dngi2005-saba_hamravesh-c13:
     - pip install --upgrade pip
     - pip install -r requirements.txt
   script:
+    - python manage.py makemigrations --noinput || true
+    - python manage.py migrate --noinput --fake-initial
     - python manage.py test news_api.tests --noinput
   only:
     refs:
