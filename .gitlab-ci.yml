@@ -19,7 +19,7 @@ django_test_roshan-saba_dngi2005-saba_hamravesh-c13:
     - pip install -r requirements.txt
   script:
     - python manage.py makemigrations
-    - python manage.py migrate news_api --fake
+    - python manage.py migrate news_api
     - python manage.py test news_api.tests --noinput
   only:
     refs:
