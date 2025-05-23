@@ -142,12 +142,20 @@ def scrape_zoomit_archive(start_page=1, end_page=1):
                     driver.switch_to.window(driver.window_handles[0])
                     continue
 
+                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'h1.sc-9996cfc-0.ieMlRF')))
+                title_element = driver.find_element(By.CSS_SELECTOR, 'h1.sc-9996cfc-0.ieMlRF')
+                title = title_element.text.strip()
+
+                tag_elements = driver.find_elements(By.CSS_SELECTOR, 'div.sc-a11b1542-0.fCUOzW a > span')
+                tags = [tag.text.strip() for tag in tag_elements if tag.text.strip()]
+
                 slug = link.rstrip('/').split('/')[-1]
 
 
                 print({
                     "title": title,
                     "published": publish_date_str,
+                    "tags": tags,
                     "read_time": read_time_str,
                     "slug": slug,
                 })
@@ -157,6 +165,7 @@ def scrape_zoomit_archive(start_page=1, end_page=1):
                     "url": link,
                     "slug": slug,
                     "content": content,
+                    "tags": tags,
                     "read_time": read_time_str or "unknown",
                     "source": {
                         "name": "Zoomit",
