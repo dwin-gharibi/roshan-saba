@@ -19,7 +19,7 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from news_api.views import NewsViewSet, TagsViewSet, SourcesViewSet
 
-from django.conf.urls import url
+from django.urls import re_path as url
 from rest_framework_swagger.views import get_swagger_view
 
 schema_view = get_swagger_view(title='Saba API')
