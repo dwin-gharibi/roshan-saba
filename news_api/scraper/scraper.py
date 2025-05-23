@@ -63,23 +63,34 @@ def get_driver():
     # options.add_argument('--headless')
     return webdriver.Firefox(options=options)
 
-def scrape_zoomit_archive(start_page=1, end_page=10):
+def scrape_zoomit_archive(start_page=1, end_page=1):
+    num = 0
     base_url = "https://www.zoomit.ir/archive/?sort=Newest&publishDate=All&readingTime=All&pageNumber={}"
     driver = get_driver()
     wait = WebDriverWait(driver, 15)
     driver.get(base_url)
 
     articles_list = []
-
+    
 
     for page in range(start_page, end_page + 1):
         url = base_url.format(page)
         driver.get(url)
         wait.until(EC.presence_of_all_elements_located((By.CSS_SELECTOR, "div.scroll-m-16 > a")))
         article_links = driver.find_elements(By.CSS_SELECTOR, "div.scroll-m-16 > a")
-    
+
+
+        if num > 10:
+            break
+
         for article in article_links:
             try:
+                print(f"# {num} #")
+                
+                if num > 10:
+                    break
+
+                num += 1
                 link = article.get_attribute("href")
                 title = article.text.strip()
                 if not link or not title:

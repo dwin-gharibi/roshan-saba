@@ -62,7 +62,7 @@ CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
 CELERY_BEAT_SCHEDULE = {
     'fetch_news_every_hour': {
         'task': 'news_api.tasks.fetch_news_task',
-        'schedule': crontab(minute='*'),
+        'schedule': crontab(minute=1),
     },
 }
 
