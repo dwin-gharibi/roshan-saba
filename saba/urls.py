@@ -22,8 +22,6 @@ from news_api.views import NewsViewSet, TagsViewSet, SourcesViewSet
 
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-from openai_api.views import OpenAIView
-
 router = DefaultRouter()
 router.register('news', NewsViewSet, basename='news')
 router.register('tags', TagsViewSet, basename='tags')
@@ -35,5 +33,4 @@ urlpatterns = [
 
     path('schema/', SpectacularAPIView.as_view(), name='schema'),
     path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
-    path('api/openai/', OpenAIView.as_view(), name='openai-api'),
 ]
