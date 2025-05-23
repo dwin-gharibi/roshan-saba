@@ -6,6 +6,7 @@ RUN apt-get update \
     && apt-get install -y \
        build-essential \
        default-libmysqlclient-dev \
+       pkg-config \
        curl \
        unzip \
     && pip install --upgrade pip
