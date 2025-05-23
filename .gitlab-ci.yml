@@ -20,7 +20,7 @@ django_test_roshan-saba_dngi2005-saba_hamravesh-c13:
   script:
     - python manage.py makemigrations
     - python manage.py migrate news_api --fake
-    - python manage.py test news_api.tests
+    - python manage.py test news_api.tests --keepdb
   only:
     refs:
       - technews_API
