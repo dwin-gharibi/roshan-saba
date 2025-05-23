@@ -19,6 +19,11 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from news_api.views import NewsViewSet, TagsViewSet, SourcesViewSet
 
+from django.conf.urls import url
+from rest_framework_swagger.views import get_swagger_view
+
+schema_view = get_swagger_view(title='Saba API')
+
 router = DefaultRouter()
 router.register('news', NewsViewSet, basename='news')
 router.register('tags', TagsViewSet, basename='tags')
@@ -27,4 +32,5 @@ router.register('sources', SourcesViewSet, basename='sources')
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
+    url(r'^swagger/$', schema_view),
 ]

@@ -4,6 +4,15 @@ from .models import News, Tags, Sources
 class TagsSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=50)
 
+    def create(self, validated_data):
+        return Tags.objects.create(**validated_data)
+
+    def update(self, instance, validated_data):
+        instance.name = validated_data.get('name', instance.name)
+        instance.save()
+        return instance
+
+
 class SourcesSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sources
