@@ -22,7 +22,7 @@ class Tags(models.Model):
         return self.name
 
 class News(models.Model):
-    title = models.CharField(max_length=20000, db_index=True)
+    title = models.TextField(db_index=True)
     content = models.TextField()
     source = models.ForeignKey(Sources, on_delete=models.CASCADE, related_name='news')
     tags = models.ManyToManyField(Tags, related_name='news')
