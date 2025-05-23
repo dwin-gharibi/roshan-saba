@@ -12,4 +12,4 @@ selenium>=4.18
 Faker>=24.0.0
 sentry-sdk[django]
 mysqlclient
-django-rest-swagger
+drf-spectacular

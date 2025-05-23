@@ -14,15 +14,15 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from news_api.views import NewsViewSet, TagsViewSet, SourcesViewSet
 
-from django.urls import re_path as url
-from rest_framework_swagger.views import get_swagger_view
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-schema_view = get_swagger_view(title='Saba API')
+from openai_api.views import OpenAIView
 
 router = DefaultRouter()
 router.register('news', NewsViewSet, basename='news')
@@ -32,5 +32,8 @@ router.register('sources', SourcesViewSet, basename='sources')
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
-    url(r'^swagger/$', schema_view),
+
+    path('schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('api/openai/', OpenAIView.as_view(), name='openai-api'),
 ]
