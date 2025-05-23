@@ -45,7 +45,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'news_api',
     'django_filters',
-    'rest_framework_swagger'
+    'drf_spectacular'
 ]
 
 MIDDLEWARE = [
