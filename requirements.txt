@@ -11,3 +11,4 @@ scrapy>=2.11.0,<3.0
 selenium>=4.18
 Faker>=24.0.0
 sentry-sdk[django]
+mysqlclient
