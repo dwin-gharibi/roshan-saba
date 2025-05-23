@@ -6,6 +6,14 @@ stages:
 django_test_roshan-saba_dngi2005-saba_hamravesh-c13:
   image: python:3.11
   stage: test
+  variables:
+    MYSQL_HOST: $MYSQL_HOST
+    MYSQL_DATABASE: $MYSQL_DATABASE
+    MYSQL_USER: $MYSQL_USER
+    MYSQL_PASSWORD: $MYSQL_PASSWORD
+    MYSQL_PORT: $MYSQL_PORT
+    DJANGO_SECRET_KEY: $DJANGO_SECRET_KEY
+    DJANGO_ALLOWED_HOSTS: $DJANGO_ALLOWED_HOSTS
   before_script:
     - pip install --upgrade pip
     - pip install -r requirements.txt
