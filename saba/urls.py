@@ -19,13 +19,12 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from news_api.views import NewsViewSet, TagsViewSet, SourcesViewSet
-
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 router = DefaultRouter()
-router.register('news', NewsViewSet, basename='news')
-router.register('tags', TagsViewSet, basename='tags')
-router.register('sources', SourcesViewSet, basename='sources')
+router.register(r'news', NewsViewSet, basename='news')
+router.register(r'tags', TagsViewSet, basename='tags')
+router.register(r'sources', SourcesViewSet, basename='sources')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
