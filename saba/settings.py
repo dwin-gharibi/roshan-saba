@@ -68,7 +68,7 @@ CELERY_TASK_SERIALIZER = 'json'
 CELERY_BEAT_SCHEDULE = {
     'fetch_news_every_hour': {
         'task': 'news_api.tasks.fetch_news_task',
-        'schedule': crontab(minute='*/1'),
+        'schedule': crontab(minute=0),
     },
 }
 
