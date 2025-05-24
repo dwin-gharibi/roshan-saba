@@ -3,6 +3,9 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver import Remote
+from selenium.webdriver.firefox.options import Options
+from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 import re
 import json
 
@@ -58,10 +61,16 @@ def parse_persian_date(date_str):
         print(f"Error parsing date '{date_str}': {e}")
         return None
 
+
 def get_driver():
     options = Options()
-    # options.add_argument('--headless')
-    return webdriver.Firefox(options=options)
+    # options.add_argument('--headless')  # Uncomment if headless mode is desired
+
+    return Remote(
+        command_executor='http://selenium.saba.roshan.dwin.codes:4444/wd/hub',
+        options=options,
+        desired_capabilities=DesiredCapabilities.FIREFOX
+    )
 
 def scrape_zoomit_archive(start_page=1, end_page=10):
     flag = True

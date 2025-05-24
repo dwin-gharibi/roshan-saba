@@ -31,7 +31,7 @@ SECRET_KEY = 'django-insecure-hes)92^_6lo$u@l-pwf$!f)t0%!or%o_+hyvk=-78&w5)%8147
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['roshan-saba.darkube.app', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['roshan-saba.darkube.app', 'localhost', '127.0.0.1', 'saba.roshan.dwin.codes', 'flower.saba.roshan.dwin.codes']
 
 # Application definition
 
