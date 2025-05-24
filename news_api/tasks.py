@@ -29,6 +29,9 @@ def fetch_news_task():
 
         if 'tags' not in item or not isinstance(item['tags'], list):
             item['tags'] = []
+        else:
+            item['tags'] = [{'name': tag} if isinstance(tag, str) else tag for tag in item['tags']]
+
 
         existing_news = News.objects.filter(title=item['title']).first()
 
