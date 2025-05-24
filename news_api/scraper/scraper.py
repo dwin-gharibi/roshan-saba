@@ -63,8 +63,8 @@ def get_driver():
     # options.add_argument('--headless')
     return webdriver.Firefox(options=options)
 
-def scrape_zoomit_archive(start_page=1, end_page=1):
-    num = 0
+def scrape_zoomit_archive(start_page=1, end_page=10):
+    flag = True
     base_url = "https://www.zoomit.ir/archive/?sort=Newest&publishDate=All&readingTime=All&pageNumber={}"
     driver = get_driver()
     wait = WebDriverWait(driver, 15)
@@ -80,17 +80,16 @@ def scrape_zoomit_archive(start_page=1, end_page=1):
         article_links = driver.find_elements(By.CSS_SELECTOR, "div.scroll-m-16 > a")
 
 
-        if num > 10:
+        if not flag:
             break
 
         for article in article_links:
             try:
-                print(f"# {num} #")
+                print(f"# {flag} #")
                 
-                if num > 10:
+                if not flag:
                     break
 
-                num += 1
                 link = article.get_attribute("href")
                 title = article.text.strip()
                 if not link or not title:
@@ -124,8 +123,11 @@ def scrape_zoomit_archive(start_page=1, end_page=1):
                     continue
 
                 diff = datetime.now() - published_datetime.replace(tzinfo=None) - timedelta(days=1)
+                
+                print(diff)
 
                 if diff > timedelta(days=1):
+                    flag = False
                     print(f"Skipping old article: {title} published {diff} ago")
                     driver.close()
                     driver.switch_to.window(driver.window_handles[0])
@@ -152,13 +154,14 @@ def scrape_zoomit_archive(start_page=1, end_page=1):
                 slug = link.rstrip('/').split('/')[-1]
 
 
-                print({
-                    "title": title,
-                    "published": publish_date_str,
-                    "tags": tags,
-                    "read_time": read_time_str,
-                    "slug": slug,
-                })
+
+                # print({
+                #     "title": title,
+                #     "published": publish_date_str,
+                #     "tags": tags,
+                #     "read_time": read_time_str,
+                #     "slug": slug,
+                # })
 
                 articles_list.append({
                     "title": title,

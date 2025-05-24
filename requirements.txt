@@ -13,3 +13,5 @@ Faker>=24.0.0
 sentry-sdk[django]
 mysqlclient
 drf-spectacular
+flower>=2.0
+khayyam
