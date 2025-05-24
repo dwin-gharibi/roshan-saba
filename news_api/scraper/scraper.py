@@ -8,7 +8,7 @@ from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 import re
 import json
-
+import time
 from khayyam import JalaliDatetime
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -64,21 +64,21 @@ def parse_persian_date(date_str):
 
 def get_driver():
     options = Options()
-    # options.add_argument('--headless')  # Uncomment if needed
+    options.add_argument('--headless')
 
-    # Properly merge desired capabilities
     options.set_capability("browserName", "firefox")
 
     return Remote(
-        command_executor='http://selenium.saba.roshan.dwin.codes:4444/wd/hub',
+        command_executor='http://a375a719-43f4-4907-8596-a35c7e492262.hsvc.ir:30368/wd/hub',
         options=options
     )
+
 
 def scrape_zoomit_archive(start_page=1, end_page=10):
     flag = True
     base_url = "https://www.zoomit.ir/archive/?sort=Newest&publishDate=All&readingTime=All&pageNumber={}"
     driver = get_driver()
-    wait = WebDriverWait(driver, 15)
+    wait = WebDriverWait(driver, 20)
     driver.get(base_url)
 
     articles_list = []
@@ -87,6 +87,8 @@ def scrape_zoomit_archive(start_page=1, end_page=10):
     for page in range(start_page, end_page + 1):
         url = base_url.format(page)
         driver.get(url)
+
+        time.sleep(2)
         wait.until(EC.presence_of_all_elements_located((By.CSS_SELECTOR, "div.scroll-m-16 > a")))
         article_links = driver.find_elements(By.CSS_SELECTOR, "div.scroll-m-16 > a")
 
@@ -109,14 +111,20 @@ def scrape_zoomit_archive(start_page=1, end_page=10):
                 driver.execute_script("window.open(arguments[0]);", link)
                 driver.switch_to.window(driver.window_handles[-1])
 
-                wait.until(EC.presence_of_all_elements_located((By.XPATH, '//div[@gap="1"]//span[contains(@class, "inKOvi")]')))
+                time.sleep(2)
+                wait.until(EC.presence_of_all_elements_located(
+                    (By.XPATH, '//div[@gap="1" and @alignitems="center"]/span')
+                ))
 
-                meta_spans = driver.find_elements(By.XPATH, '//div[@gap="1"]//span[contains(@class, "inKOvi")]')
+                meta_spans = driver.find_elements(
+                    By.XPATH, '//div[@gap="1" and @alignitems="center"]/span'
+                )
 
                 publish_date_str = None
                 read_time_str = None
                 for span in meta_spans:
                     text = span.text.strip()
+
                     if re.search(r'\d{1,2}:\d{2}', text):
                         publish_date_str = text
                     elif "مطالعه" in text:
@@ -135,7 +143,6 @@ def scrape_zoomit_archive(start_page=1, end_page=10):
 
                 diff = datetime.now() - published_datetime.replace(tzinfo=None) - timedelta(days=1)
                 
-                print(diff)
 
                 if diff > timedelta(days=1):
                     flag = False
@@ -154,16 +161,19 @@ def scrape_zoomit_archive(start_page=1, end_page=10):
                     driver.close()
                     driver.switch_to.window(driver.window_handles[0])
                     continue
-
-                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'h1.sc-9996cfc-0.ieMlRF')))
-                title_element = driver.find_element(By.CSS_SELECTOR, 'h1.sc-9996cfc-0.ieMlRF')
+                
+                time.sleep(2)
+                wait.until(EC.presence_of_element_located((By.XPATH, '//h1')))
+                title_element = driver.find_element(By.XPATH, '//h1')
                 title = title_element.text.strip()
 
-                tag_elements = driver.find_elements(By.CSS_SELECTOR, 'div.sc-a11b1542-0.fCUOzW a > span')
+                tag_elements = driver.find_elements(
+                    By.XPATH,
+                    '//div[@gap="1" and @alignitems="center"]//a[contains(@class, "cursor-pointer")]/span'
+                )
                 tags = [tag.text.strip() for tag in tag_elements if tag.text.strip()]
 
                 slug = link.rstrip('/').split('/')[-1]
-
 
 
                 # print({
